@@ -25,7 +25,8 @@ ADR 0001 is the contract this app must honour.
 
 ## Commands
 
-- `npm run check` — Prettier check + typecheck + unit tests (must pass before PR)
+- `npm run check` — Prettier check + typecheck + unit tests (must pass before PR;
+  CI runs the same, plus a Docker build)
 - `npm test` — Vitest (`src/**/*.test.ts`)
 - `npm run format` — apply Prettier
 - `npm start` / `npm run once` — sync forever / once, settings from `.env`

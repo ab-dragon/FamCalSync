@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t famcalsync:ci .
+      # The image must start and give a clear config error without settings.
+      - run: |
+          if out=$(docker run --rm famcalsync:ci 2>&1); then
+            echo "expected a config error, got success: $out"; exit 1
+          fi
+          echo "$out" | grep -q "FAMCALSYNC_ICS_URL is not set"
