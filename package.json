@@ -1,0 +1,24 @@
+{
+  "name": "famcalsync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/cli.ts run",
+    "once": "node --env-file-if-exists=.env src/cli.ts once",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "lint": "prettier --check .",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

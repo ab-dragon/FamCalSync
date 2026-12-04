@@ -1,0 +1,19 @@
+# FamCalSync on the home server. Settings come from .env (see .env.example).
+# FAMCALSYNC_DIR is the folder the calendar file is written to; point FamOrg's
+# FAMORG_CALENDAR_DIR at the same folder (FamOrg mounts it read-only).
+name: famcalsync
+
+services:
+  famcalsync:
+    build: .
+    image: famcalsync:local
+    container_name: famcalsync
+    restart: unless-stopped
+    user: "${FAMCALSYNC_UID:-1000}:${FAMCALSYNC_GID:-1000}"
+    environment:
+      FAMCALSYNC_ICS_URL: ${FAMCALSYNC_ICS_URL:?set in .env}
+      FAMCALSYNC_OUTPUT: /calendar/family.ics
+      FAMCALSYNC_INTERVAL_SECONDS: ${FAMCALSYNC_INTERVAL_SECONDS:-300}
+      FAMCALSYNC_TIMEOUT_SECONDS: ${FAMCALSYNC_TIMEOUT_SECONDS:-30}
+    volumes:
+      - ${FAMCALSYNC_DIR:?set in .env}:/calendar
